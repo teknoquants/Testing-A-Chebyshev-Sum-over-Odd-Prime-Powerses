@@ -1,0 +1,377 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{mathpazo}
+\usepackage[no-math]{fontspec}
+\setmainfont{TeX Gyre Pagella}
+\setmonofont{DejaVu Sans Mono}[Scale=0.78]
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage[margin=2.5cm]{geometry}
+\usepackage{xcolor}
+\usepackage{booktabs,array}
+\usepackage{enumitem}
+\usepackage[most]{tcolorbox}
+\usepackage{listings}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage[hidelinks]{hyperref}
+
+% ---------- colours: black pages, shiny gold, silver-white ----------
+\definecolor{bg}{HTML}{000000}
+\definecolor{gold}{HTML}{F3D27A}
+\definecolor{goldlight}{HTML}{FFE9A8}
+\definecolor{silver}{HTML}{ECECF1}
+\definecolor{panel}{HTML}{141416}
+\definecolor{codebg}{HTML}{101012}
+\definecolor{orcidblue}{HTML}{6FA8E8}
+\pagecolor{bg}
+\color{silver}
+
+\titleformat{\section}{\Large\bfseries\color{gold}}{\thesection.}{0.6em}{}
+\titleformat{\subsection}{\large\bfseries\color{gold}}{\thesubsection}{0.6em}{}
+\titleformat{\paragraph}[runin]{\bfseries\color{goldlight}}{}{0pt}{}[.]
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0.3pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+\fancyhead[L]{\small\color{gold}XISOSIS · Institutional Research Paper}
+\fancyhead[R]{\small\color{gold}Testing a Chebyshev Sum over Odd Prime Powers}
+\fancyfoot[C]{\small\color{gold}\thepage}
+
+% ---------- theorem environments in gold-framed panels ----------
+\newtheoremstyle{goldstyle}{4pt}{4pt}{\itshape}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldstyle}
+\newtheorem{theorem}{Theorem}
+\renewcommand{\thetheorem}{\Alph{theorem}}
+\newtheorem{proposition}{Proposition}[section]
+\newtheorem{lemma}[proposition]{Lemma}
+\newtheorem{corollary}[proposition]{Corollary}
+\newtheoremstyle{goldplain}{4pt}{4pt}{}{}{\bfseries\color{gold}}{.}{0.5em}{}
+\theoremstyle{goldplain}
+\newtheorem{definition}[proposition]{Definition}
+\newtheorem{remark}[proposition]{Remark}
+\newtheorem*{hypothesis}{Hypothesis LI}
+\tcolorboxenvironment{theorem}{enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,left=6pt,right=6pt,top=4pt,bottom=4pt}
+\tcolorboxenvironment{hypothesis}{enhanced,colback=panel,coltext=silver,colframe=gold!60!black,boxrule=0.6pt,arc=2pt}
+\renewcommand{\qedsymbol}{\color{gold}$\blacksquare$}
+
+\lstdefinestyle{lean}{basicstyle=\ttfamily\color{silver},backgroundcolor=\color{codebg},
+  frame=single,rulecolor=\color{gold!50!black},keywordstyle=\color{gold}\bfseries,
+  commentstyle=\color{goldlight!70!gray}\itshape,
+  morekeywords={theorem,def,noncomputable,import,open,namespace,end,by,fun,have,show,calc,lemma,with,intro,exact,rw,unfold,constructor,obtain},
+  morecomment=[l]{--},morecomment=[s]{/-}{-/},columns=fullflexible,keepspaces=true,
+  breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\Z}{\mathbb{Z}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\G}{\overline{G}}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Res}{Res}
+
+\begin{document}
+\lstdefinestyle{shell}{basicstyle=\ttfamily\color{silver},backgroundcolor=\color{codebg},frame=single,rulecolor=\color{gold!50!black},columns=fullflexible,keepspaces=true,breaklines=true,xleftmargin=4pt,xrightmargin=4pt,aboveskip=6pt,belowskip=6pt}
+\newtcolorbox{stepbox}[1]{enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,title={\bfseries #1},coltitle=bg,colbacktitle=gold}
+
+% ======================= FRONT PAGE =======================
+\thispagestyle{empty}
+\begin{center}
+{\small\color{gold}\textsc{XISOSIS · Institutional Research Paper · Validation Protocol}}\\[2.2em]
+{\LARGE\bfseries\color{gold} Testing ``A Chebyshev Sum over Odd Prime Powers'':\\[0.4em]
+A Ready-to-Run Benchmark Protocol for\\[0.3em] Monte Carlo and Quantum Simulation Codes}\\[0.8em]
+{\normalsize\color{goldlight}Companion protocol to \emph{A Chebyshev Sum over Odd Prime Powers: The Sharp Constant $\sum_p\log p/p^{s}$\\ and the Linear Independence of $1/\log p$}}\\[1.8em]
+{\large\bfseries Roger Cooperman}\\[0.1em]
+{\small\href{https://orcid.org/0009-0009-5011-2135}{\color{orcidblue}https://orcid.org/0009-0009-5011-2135}}\\[0.7em]
+{\large\bfseries A.E.~Petrunina V.V.}\\[0.1em]
+{\small\href{https://orcid.org/0009-0002-4595-736X}{\color{orcidblue}https://orcid.org/0009-0002-4595-736X}}\\[0.9em]
+{\color{goldlight}Vienna · 26 December 2026}\\[1.4em]
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold,boxrule=0.6pt,arc=2pt,width=0.86\textwidth]
+\centering\small
+\textbf{\color{gold}GitHub:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\[0.3em]
+\textbf{\color{gold}DOI:} \texttt{https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]}
+\end{tcolorbox}
+\end{center}
+\vspace{0.6em}
+
+\begin{tcolorbox}[enhanced,colback=panel,coltext=silver,colframe=gold!70!black,boxrule=0.5pt,arc=2pt,title={\bfseries Abstract},coltitle=bg,colbacktitle=gold]
+This protocol puts the model of \emph{A Chebyshev Sum over Odd Prime Powers}~\cite{CS} to the test in simulation code. A simulation code can be trusted only if it reproduces quantities whose exact values are known, and the model's exact results, built on the prime-bouquet model of SU(2) Wilson loops~\cite{QM}, supply such quantities. The protocol turns them into a ladder of exact benchmarks that a physicist can set up and run immediately. Each prime $p$ labels a closed loop, which carries a $\Z_2$ centre sign that is $-1$ with probability $p^{-s}$, and the observable $G_U(x)$ adds up the loops' Wilson traces like Chebyshev's prime count. Five tiers test successively deeper layers of a simulation stack. \textbf{Tier~A} gives arithmetic reference values. \textbf{Tier~B} gives the exact mean, variance and full distribution of $G_U(x)$ under independent sign sampling. \textbf{Tier~C1} realises the model exactly in a genuine two-dimensional $\Z_2$ lattice gauge theory. \textbf{Tier~C2} gives exact Wilson-loop and winding expectations in two-dimensional SU(2) gauge theory. \textbf{Tier~D} is a ring-bouquet Hamiltonian with exactly known flip-averaged spectral moments and return amplitudes, small enough for quantum hardware. Each tier has dials that raise the difficulty: system size, rarity of flips, coupling strength and spectral crowding. A companion script generates sealed reference files, runs a reference Metropolis simulation, and scores any code's output with $z$-tests and Kolmogorov--Smirnov tests.
+\end{tcolorbox}
+
+\newpage
+% ======================= 0. QUICK START =======================
+\section*{\color{gold}Quick start: from zero to a scored run in five steps}
+
+\begin{stepbox}{What you need}
+Python~3 with \texttt{numpy} and \texttt{scipy}; the file \texttt{bouquet\_benchmarks.py} from the repository; and the code you want to validate (Monte Carlo, eigensolver or quantum circuit). No other software is required.
+\end{stepbox}
+
+\begin{enumerate}[leftmargin=2em,itemsep=4pt]
+\item \textbf{Generate a reference file} for the tier and difficulty you want (Section~\ref{sec:ladder}):
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py reference --tier C1 --s 2 --x 30 --L 2 > ref.json
+\end{lstlisting}
+The file contains every exact target value and, for tier~C1, the couplings $\beta_p$ your code must use.
+\item \textbf{Set up your simulation} exactly as the tier's section prescribes: lattice, action, couplings and observable.
+\item \textbf{Run it} and write your estimates to a CSV file with columns \texttt{name,value,error}, using the observable names from \texttt{ref.json}. For tiers B and C1, also save the per-configuration values of $G_U(x)$, one per line.
+\item \textbf{Score it:}
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py score ref.json measurements.csv
+python3 bouquet_benchmarks.py score-dist ref.json samples.txt --thin 10
+\end{lstlisting}
+\item \textbf{Climb the ladder.} Repeat at the next difficulty level until your code fails. The last level it passes is its certified operating range.
+\end{enumerate}
+
+\noindent To see the whole workflow before touching your own code, run the built-in reference simulation:
+\begin{lstlisting}[style=shell]
+python3 bouquet_benchmarks.py demo-z2 --sweeps 20000
+python3 bouquet_benchmarks.py score ref.json measurements.csv
+\end{lstlisting}
+A short run (\texttt{--sweeps 4000}, about 1.5\,s) gave $\mathbb E[G_U(30)]=26.9587\pm0.049$ against the exact $26.96113$ ($z=-0.05$), with Kolmogorov--Smirnov distance $0.007$, below the 5\% critical value $0.022$.
+
+% ======================= 1. THE MODEL =======================
+\section{The model in one page}\label{sec:model}
+
+\paragraph{Loops and signs}
+For each prime $p$ there is a closed loop $\gamma_p$. Its \emph{centre sign} $\sigma_p\in\{+1,-1\}$ is the $\Z_2$ part of the loop's holonomy (the analogue of a centre vortex piercing the loop). In the calibrated model of~\cite{QM}, the signs are independent and
+\[
+\mathbb P(\sigma_p=-1)=\delta_p:=p^{-s},\qquad s>1 \text{ (the physical value is } s=4).
+\]
+
+\paragraph{The observable}
+Winding $m$ times around $\gamma_p$ gives trace $\sigma_p^{\,m}$: the factor is $\sigma_p$ for odd $m$ and $1$ for even $m$. Weighting each winding by $\log p$, exactly as Chebyshev's function $\psi(x)=\sum_{p^m\le x}\log p$ weights prime powers, gives the per-configuration observable
+\begin{equation}\label{eq:GU}
+G_U(x)=\sum_{p\le x}\log p\,\bigl[N_{\rm even}(p,x)+\sigma_p\,N_{\rm odd}(p,x)\bigr],
+\end{equation}
+where $N_{\rm odd}(p,x)$ and $N_{\rm even}(p,x)$ count the odd and even $m\ge1$ with $p^m\le x$. Its ensemble mean is
+\[
+\G_s(x)=\mathbb E[G_U(x)]=\sum_{p^m\le x}\log p\,\bigl(1-2p^{-s}[m\text{ odd}]\bigr).
+\]
+
+\paragraph{Why this makes a good benchmark}
+\begin{itemize}[leftmargin=1.5em]
+\item Every target is exact, including nontrivial ones: the variance, the full distribution, and spectral moments.
+\item The rare-event structure is tunable: with $s=4$, flips of large primes are extremely rare.
+\item The same observable appears in four very different computational settings (Sections~\ref{sec:A}--\ref{sec:D}), so one suite checks a whole simulation stack.
+\item The arithmetic content is fully understood: $\psi(x)-\G_s(x)=P(s)\log x+R_s(x)$ exactly, with $|R_s|<\sum_p\log p/p^s$~\cite{CS}.
+\end{itemize}
+
+% ======================= 2. TIER A =======================
+\section{Tier A: arithmetic reference values}\label{sec:A}
+
+\paragraph{Tests} Summation routines, prime enumeration, floating-point accuracy, and the correct definition of the observable.
+
+\paragraph{Exact targets} The prime-zeta constants $P(s)=\sum_pp^{-s}$, $A_s=\sum_p\log p/p^s$ and $P''(2s)/3=\frac13\sum_p\log^2p/p^{2s}$. The values $\psi(x)$, $\G_s(x)$ and $\Delta_s(x)=\psi(x)-\G_s(x)$. The remainder $R_s(x)=\Delta_s(x)-P(s)\log x$, which must satisfy $|R_s(x)|<A_s$ at every $x$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\color{gold}$x$ & \color{gold}$\psi(x)$ & \color{gold}$\G_4(x)$ & \color{gold}$\Delta_4(x)$ & \color{gold}$R_4(x)$\\
+\midrule
+$10$ & $7.8320141805$ & $7.6248300383$ & $0.2071841422$ & $+0.0299008863$\\
+$10^2$ & $94.0453112294$ & $93.7236836446$ & $0.3216275848$ & $-0.0329389270$\\
+$10^3$ & $996.6809122472$ & $996.1520998144$ & $0.5288124327$ & $-0.0030373349$\\
+$10^4$ & $10013.3966932631$ & $10012.6616974011$ & $0.7349958620$ & $+0.0258628385$\\
+$10^5$ & $100051.5640256580$ & $100050.7084410016$ & $0.8555846563$ & $-0.0308316231$\\
+\bottomrule
+\end{tabular}\\[0.4em]
+Constants at $s=4$: $P(4)=0.0769931398$, $A_4=0.0606076334$, $P''(8)/3=6.893508\times10^{-4}$.
+\end{center}
+
+\noindent\textbf{Pass criterion:} agreement to $10^{-9}$ relative accuracy in double precision.
+
+% ======================= 3. TIER B =======================
+\section{Tier B: independent centre-sign sampling}\label{sec:B}
+
+\paragraph{Tests} Random-number generators, estimators, error bars, histogramming, and rare-event methods (importance sampling, multicanonical sampling, variance reduction).
+
+\paragraph{Setup} Draw each $\sigma_p$ independently with $\mathbb P(\sigma_p=-1)=p^{-s}$ for all primes $p\le x$, evaluate~\eqref{eq:GU}, and repeat $n$ times.
+
+\paragraph{Exact targets} With $\delta_p=p^{-s}$:
+\begin{align*}
+\mathbb E[G_U(x)]&=\G_s(x),\qquad
+\operatorname{Var}[G_U(x)]=\sum_{p\le x}4\delta_p(1-\delta_p)\bigl(N_{\rm odd}(p,x)\log p\bigr)^2,\\
+\mathbb P[\text{no flip}]&=\prod_{p\le x}(1-\delta_p)=\mathbb P\bigl[G_U(x)=\psi(x)\bigr].
+\end{align*}
+The full distribution is that of $\psi(x)-2\sum_{p\text{ flipped}}N_{\rm odd}(p,x)\log p$, a sum of independent two-point variables. The script computes it exactly by convolution, discarding configurations of probability below $10^{-14}$; the mass kept is reported and exceeds $1-10^{-10}$ in all tables here.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+\color{gold}$s$ & \color{gold}$x$ & \color{gold}$\mathbb E[G_U]$ & \color{gold}$\operatorname{Var}[G_U]$ & \color{gold}$\mathbb P[\text{no flip}]$\\
+\midrule
+$2$ & $30$ & $26.9611283004$ & $4.7271847589$ & $0.6123434388$\\
+$2$ & $100$ & $92.1416301284$ & $6.8525178729$ & $0.6090337254$\\
+$4$ & $30$ & $28.2415360563$ & $0.7120954045$ & $0.9239411930$\\
+$4$ & $100$ & $93.7236836446$ & $1.2752865684$ & $0.9239384698$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The difficulty dial} At $s=4$, the prime $2$ flips with probability $1/16$, the prime $13$ with probability $3.5\times10^{-5}$, and the prime $97$ with probability $1.1\times10^{-8}$. A naive sampler with $n=10^6$ draws never sees most of these flips, yet each contributes to the variance. Reproducing the variance at $s=4$, $x\ge100$ with a stated precision is a genuine rare-event test.
+
+% ======================= 4. TIER C1 =======================
+\section{Tier C1: exact realisation in 2D \texorpdfstring{$\Z_2$}{Z2} lattice gauge theory}\label{sec:C1}
+
+\paragraph{Tests} Gauge-field update algorithms (Metropolis, heat bath, cluster), thermalisation, autocorrelation estimation, and ergodicity. This is the central tier for lattice Monte Carlo codes.
+
+\paragraph{Why it is exact} On a planar lattice region with free boundary, two-dimensional $\Z_2$ gauge theory with weight $\exp(\beta\sum_PU_P)$ has independent plaquette variables, each with $\mathbb E[U_P]=\tanh\beta$~\cite{Wegner,DZ}. The Wilson loop around the boundary of a region of $A$ plaquettes equals the product of the enclosed plaquettes, so
+\[
+\mathbb E[W]=(\tanh\beta)^{A}.
+\]
+Choosing a separate region for each prime, with its own coupling $\beta_p$, makes the boundary sign $\sigma_p=W_p$ obey \emph{exactly} the calibrated law $\mathbb P(\sigma_p=-1)=p^{-s}$. All of tier~B's targets, mean, variance and full distribution, then become exact targets for a genuine lattice simulation.
+
+\begin{stepbox}{Setup, step by step}
+\begin{enumerate}[leftmargin=1.5em]
+\item For each prime $p\le x$, build an $L\times L$ square lattice of plaquettes with free boundary. It has $2L(L+1)$ links, each carrying $U_\ell\in\{\pm1\}$, and the regions are disjoint.
+\item Use the coupling $\beta_p=\operatorname{artanh}\bigl[(1-2p^{-s})^{1/L^2}\bigr]$, which is listed in \texttt{ref.json}.
+\item Update links with your algorithm. For Metropolis~\cite{Metropolis}, flipping $U_\ell$ is accepted with probability $\min\bigl(1,e^{-2\beta_p\Sigma_\ell}\bigr)$, where $\Sigma_\ell$ is the sum of the one or two plaquettes containing $\ell$.
+\item After each sweep, measure $\sigma_p=\prod_{\ell\in\partial(\text{region }p)}U_\ell$ for every $p$ and evaluate $G_U(x)$ from~\eqref{eq:GU}.
+\item Report $\mathbb E[G_U(x)]$ and $\mathbb E[\sigma_p]=1-2p^{-s}$ with binned or jackknife errors, and save the $G_U$ series for the distribution test.
+\end{enumerate}
+\end{stepbox}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\color{gold}$\beta_p$ for & \color{gold}$p=2$ & \color{gold}$3$ & \color{gold}$5$ & \color{gold}$7$ & \color{gold}$11$ & \color{gold}$13$\\
+\midrule
+$L=2$, $s=2$ & $1.224226$ & $1.730410$ & $2.281903$ & $2.628680$ & $3.086882$ & $3.255124$\\
+$L=4$, $s=2$ & $1.916203$ & $2.423403$ & $2.975033$ & $3.321823$ & $3.780029$ & $3.948270$\\
+$L=4$, $s=4$ & $2.739580$ & $3.577282$ & $4.604369$ & $5.277906$ & $6.182051$ & $6.516176$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{The difficulty dial} As $p$ grows, $\beta_p$ grows and flips of the boundary sign become exponentially rare under local updates. This produces long autocorrelation times, a controlled version of the freezing that afflicts real lattice simulations. Increasing $L$ makes the problem larger. Increasing $s$ makes the flips rarer.
+
+% ======================= 5. TIER C2 =======================
+\section{Tier C2: exact winding expectations in 2D SU(2) gauge theory}\label{sec:C2}
+
+\paragraph{Tests} SU(2) heat-bath and over-relaxation updates~\cite{Creutz,KP}, group-element arithmetic, and higher-representation observables.
+
+\paragraph{Why it is exact} With weight $\exp(\beta\sum_P\frac12\operatorname{Tr}U_P)$ on a planar region with free boundary, plaquette variables are again independent. The character expansion~\cite{DZ} gives, for the Wilson loop $W$ around a region of area $A$,
+\[
+\frac{\mathbb E[\chi_j(W)]}{2j+1}=a_j(\beta)^{A},\qquad a_j(\beta)=\frac{I_{2j+1}(\beta)}{I_1(\beta)},
+\]
+where $I_n$ is the modified Bessel function. Using $\operatorname{Tr}W^m=\chi_{m/2}(W)-\chi_{m/2-1}(W)$, the $m$-fold winding has
+\[
+\mathbb E\bigl[\tfrac12\operatorname{Tr}W^m\bigr]=\tfrac12\Bigl[(m+1)\,a_{m/2}^{\,A}-(m-1)\,a_{m/2-1}^{\,A}\Bigr],
+\]
+and covariances follow from $\cos m\phi\cos n\phi=\frac12[\cos(m+n)\phi+\cos(m-n)\phi]$. We checked the single-plaquette case ($A=1$) against direct numerical integration to ten digits.
+
+\begin{stepbox}{Setup}
+For each prime $p\le x$, use a planar region of area $A$ with uniform coupling $\beta$. Update the SU(2) links, and after each sweep measure $W_p$ and $\frac12\operatorname{Tr}W_p^{\,m}$ for every winding $m$ with $p^m\le x$. Form $G_U(x)=\sum_p\log p\sum_m\frac12\operatorname{Tr}W_p^{\,m}$. Report the winding expectations and $\mathbb E[G_U(x)]$.
+\end{stepbox}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+\color{gold}$\beta=2$ & \color{gold}$m=1$ & \color{gold}$m=2$ & \color{gold}$m=3$ & \color{gold}$m=4$\\
+\midrule
+$A=1$ & $0.4331274267$ & $-0.2993822802$ & $-0.3693434526$ & $-0.1851747240$\\
+$A=4$ & $0.0351935228$ & $-0.4995200418$ & $-0.0351914538$ & $-0.0004799545$\\
+\bottomrule
+\end{tabular}\\[0.4em]
+At $\beta=2$, $A=4$, $x=30$: $\mathbb E[G_U(30)]=-0.9673179934$ and $\operatorname{Var}[G_U(30)]=15.7298158944$.
+\end{center}
+
+\noindent For large $A$ the double winding tends to $-\frac12$, because $\operatorname{Tr}W^2=\chi_1(W)-1$, while every other winding tends to $0$. The $m=2$ value is therefore a sensitive check of the SU(2) group structure.
+
+% ======================= 6. TIER D =======================
+\section{Tier D: the ring-bouquet Hamiltonian, for quantum simulation}\label{sec:D}
+
+\paragraph{Tests} Exact diagonalisation, Lanczos, kernel-polynomial and stochastic trace estimators, and quantum algorithms (phase estimation, Hadamard tests, variational eigensolvers) on hardware or emulators.
+
+\paragraph{The Hamiltonian} One hub site $h$. For each prime $p$, a ring of $n_p=\max\bigl(3,\operatorname{round}(K\log p)\bigr)$ sites with hopping $-1$ around the ring. If the loop is flipped ($\sigma_p=-1$), the closing bond carries $+1$ instead: a $\pi$ flux, the quantum version of the centre vortex. The first site of each ring couples to the hub with hopping $-\eps$. Flips occur independently with probability $p^{-s}$. All targets are averages over the $2^N$ flip configurations with weights $\prod_p\delta_p^{f_p}(1-\delta_p)^{1-f_p}$, computed exactly by enumeration.
+
+\paragraph{Closed forms at $\eps=0$} Each ring decouples. Its levels are $-2\cos(2\pi k/n_p)$ without flux and $-2\cos\bigl((2\pi k+\pi)/n_p\bigr)$ with flux. Flux enters the moments only through closed walks that wind around a ring. For the three-site ring ($p=2$ at $K=4$) this gives the exact vortex signature
+\[
+\mathbb E[\operatorname{Tr}H^3]=-6\bigl(1-2\cdot2^{-s}\bigr)=-5.25\quad(s=4),
+\]
+which is the tax on odd windings, read directly from a spectral moment. The hub couplings do not create triangles, so this value holds for every $\eps$.
+
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+\color{gold}$k$ & \color{gold}$2$ & \color{gold}$3$ & \color{gold}$4$ & \color{gold}$5$ & \color{gold}$6$\\
+\midrule
+$\mathbb E[\operatorname{Tr}H^k]$, $\eps=0$ & $42.00000$ & $-5.25000$ & $133.80247$ & $-26.25000$ & $484.77641$\\
+$\mathbb E[\operatorname{Tr}H^k]$, $\eps=0.1$ & $42.08000$ & $-5.25000$ & $134.12567$ & $-26.33750$ & $486.35278$\\
+\bottomrule
+\end{tabular}\\[0.4em]
+Primes $2,3,5,7$, $K=4$ (ring sizes $3,4,6,8$; dimension $22$), $s=4$. Hub return amplitude $\mathbb E\langle h|e^{-iHt}|h\rangle$ at $\eps=0.1$: $0.98305+0.00013i$ at $t=1$; $0.89542+0.02498i$ at $t=5$; $-0.13724+0.01409i$ at $t=20$.
+\end{center}
+
+\paragraph{On quantum hardware} The default instance has dimension $22$, so it fits in $5$ qubits after padding to $32$ with decoupled states. Estimate the return amplitude with a Hadamard test per flip configuration and combine with the weights. Estimate the moments with stochastic trace estimation. Compare against the sealed values. Scaling $K$, the number of primes, or $\eps$ raises the difficulty in a controlled way.
+
+% ======================= 7. LADDER =======================
+\section{The difficulty ladder}\label{sec:ladder}
+
+\begin{center}\small\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.08\textwidth}p{0.14\textwidth}p{0.4\textwidth}p{0.3\textwidth}@{}}
+\toprule
+\color{gold}Level & \color{gold}Tier & \color{gold}Settings & \color{gold}What it stresses\\
+\midrule
+L1 & A, B & $s=2$, $x\le100$ & Pipeline, estimators, error bars\\
+L2 & C1 & $s=2$, $x=30$, $L=2$ (the demo) & Basic gauge updates\\
+L3 & C1 & $s=4$, $x=100$, $L=4$ & Rare flips, long autocorrelations\\
+L4 & C2 & $\beta=2$--$4$, $A=4$--$16$, $x=30$ & SU(2) group structure, higher windings\\
+L5 & D & primes up to $13$, $\eps=0.1$--$0.3$, $K=4$--$8$ & Spectral methods, quantum hardware noise\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\noindent Within each level, the dials can be pushed further: more primes, smaller flip probabilities (larger $s$), stronger coupling, larger regions, larger $\eps$.
+
+% ======================= 8. SCORING =======================
+\section{Scoring protocol}\label{sec:score}
+
+\begin{enumerate}[leftmargin=2em,itemsep=3pt]
+\item \textbf{Error bars.} Use binning or the jackknife with bins much longer than the integrated autocorrelation time $\tau_{\rm int}$, estimated for example by the $\Gamma$-method~\cite{Wolff}.
+\item \textbf{Bias test.} For each observable, $z=(\text{measured}-\text{exact})/\text{error}$. A code passes if $|z|\le3$ for every observable. With many observables, expect an occasional $|z|$ near 3 and rerun before concluding failure.
+\item \textbf{Error-bar validation.} Run $R\ge10$ independent replicas. The $\chi^2$ per degree of freedom of the replica means against the exact value should be near $1$. Values well above $1$ mean the error bars are too small; values well below $1$ mean they are too large.
+\item \textbf{Distribution test (tiers B, C1).} Thin the $G_U$ series by at least $2\tau_{\rm int}$ and run \texttt{score-dist}. The Kolmogorov--Smirnov distance must stay below the $5\%$ critical value $1.36/\sqrt n$.
+\item \textbf{Certified range.} The highest ladder level at which items 2--4 all pass is the code's certified operating range. Report it together with the settings and seeds.
+\end{enumerate}
+
+% ======================= 9. SOFTWARE =======================
+\section{Companion software}\label{sec:software}
+
+\noindent\texttt{bouquet\_benchmarks.py} provides four commands:
+\begin{center}\small\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.43\textwidth}p{0.5\textwidth}@{}}
+\toprule
+\color{gold}Command & \color{gold}Purpose\\
+\midrule
+\texttt{reference --tier \{A,B,C1,C2,D\}} & Write the exact targets (and couplings) as JSON\\
+\texttt{score ref.json measurements.csv} & $z$-scores and a pass/fail verdict\\
+\texttt{score-dist ref.json samples.txt --thin k} & Kolmogorov--Smirnov test against the exact law\\
+\texttt{demo-z2} & Reference Metropolis simulation for tier C1\\
+\bottomrule
+\end{tabular}
+\end{center}
+Options: \texttt{--s}, \texttt{--x}, \texttt{--L} (C1), \texttt{--A} and \texttt{--beta} (C2), \texttt{--primes}, \texttt{--K}, \texttt{--eps}, \texttt{--kmax}, \texttt{--times} (D), and \texttt{--prime-cap} to restrict the prime set. All reference values in this paper were produced by the script and are deterministic.
+
+\paragraph{Scope and honesty}
+Tier~C's exactness comes from the classical exact solution of two-dimensional lattice gauge theory. Tier~D's ring sizes are integers that only approximate $K\log p$. What the prime-bouquet model contributes is the arithmetic observable, the vortex calibration and the tunable rare-event structure, which together make the targets distinctive and hard to pass by accident.
+
+% ======================= 10. ORIGINS =======================
+\section{Origins}\label{sec:origins}
+
+This protocol turns the model of~\cite{QM} and the exact analysis of~\cite{CS} into a practical validation tool. Reference~\cite{QM} supplies the prime-indexed loops, the Wilson observable and the vortex calibration. Reference~\cite{CS} supplies the exact defect formula and the constants used in tier~A. The two-dimensional exact solutions used in tier~C are classical~\cite{Wegner,DZ}.
+
+\noindent\textbf{\color{gold}Repository:} \texttt{https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]}\\
+\textbf{\color{gold}DOI:} \texttt{10.5281/zenodo.[DOI-PLACEHOLDER]}\quad
+\textbf{\color{gold}Licence:} MIT
+
+\begin{thebibliography}{99}\color{silver}
+\bibitem{QM} Roger Cooperman and A.E.~Petrunina V.V., \emph{From Quantum Mechanics to Prime Counting: SU(2) Wilson Loops and the Riemann Hypothesis}, XISOSIS, Vienna, 14 December 2026, DOI 10.5281/zenodo.25175854.
+\bibitem{CS} Roger Cooperman and A.E.~Petrunina V.V., \emph{A Chebyshev Sum over Odd Prime Powers: The Sharp Constant $\sum_p\log p/p^s$ and the Linear Independence of $1/\log p$}, XISOSIS, Vienna, 26 December 2026, DOI 10.5281/zenodo.25682803, \texttt{https://github.com/teknoquants/-log-p}, alphaXiv \texttt{https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-sharp-constant}.
+\bibitem{Creutz} M.~Creutz, Monte Carlo study of quantized SU(2) gauge theory, \emph{Phys.\ Rev.\ D} 21 (1980), 2308--2315.
+\bibitem{DZ} J.-M.~Drouffe and J.-B.~Zuber, Strong coupling and mean field methods in lattice gauge theories, \emph{Phys.\ Rep.} 102 (1983), 1--119.
+\bibitem{KP} A.D.~Kennedy and B.J.~Pendleton, Improved heatbath method for Monte Carlo calculations in lattice gauge theories, \emph{Phys.\ Lett.\ B} 156 (1985), 393--399.
+\bibitem{Metropolis} N.~Metropolis, A.W.~Rosenbluth, M.N.~Rosenbluth, A.H.~Teller and E.~Teller, Equation of state calculations by fast computing machines, \emph{J.\ Chem.\ Phys.} 21 (1953), 1087--1092.
+\bibitem{Wegner} F.J.~Wegner, Duality in generalized Ising models and phase transitions without local order parameters, \emph{J.\ Math.\ Phys.} 12 (1971), 2259--2272.
+\bibitem{Wolff} U.~Wolff, Monte Carlo errors with less errors, \emph{Comput.\ Phys.\ Commun.} 156 (2004), 143--153.
+\end{thebibliography}
+
+\end{document}
