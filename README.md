@@ -4,8 +4,8 @@ Companion protocol to *A Chebyshev Sum over Odd Prime Powers: The Sharp Constant
 
 **Roger Cooperman** (ORCID https://orcid.org/0009-0009-5011-2135) · **A.E. Petrunina V.V.** (ORCID https://orcid.org/0009-0002-4595-736X), XISOSIS Validation Protocol, Vienna, 26 December 2026
 
-- GitHub: https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]
-- DOI: https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]
+- GitHub: https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses
+- DOI: https://doi.org/10.5281/zenodo.25692430
 
 ## Quick start
 

@@ -3,8 +3,8 @@
 bouquet_benchmarks.py: exact reference values and scoring for the
 protocol "Testing 'A Chebyshev Sum over Odd Prime Powers'" (XISOSIS, 2026).
 
-GitHub: https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]
-DOI:    https://doi.org/10.5281/zenodo.[DOI-PLACEHOLDER]
+GitHub: https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses
+DOI:    https://doi.org/10.5281/zenodo.25692430
 License: MIT
 
 Tiers

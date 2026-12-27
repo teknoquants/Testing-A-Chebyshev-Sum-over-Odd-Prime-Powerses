@@ -11,8 +11,9 @@ date-released: 2026-12-26
 type: software
 publisher:
   name: XISOSIS
-repository-code: "https://github.com/teknoquants/[REPOSITORY-PLACEHOLDER]"
-doi: "10.5281/zenodo.[DOI-PLACEHOLDER]"
+repository-code: "https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses"
+doi: "10.5281/zenodo.25692430"
+url: "https://doi.org/10.5281/zenodo.25692430"
 keywords:
   - lattice gauge theory
   - Monte Carlo validation
