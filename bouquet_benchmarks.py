@@ -5,6 +5,7 @@ protocol "Testing 'A Chebyshev Sum over Odd Prime Powers'" (XISOSIS, 2026).
 
 GitHub: https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses
 DOI:    https://doi.org/10.5281/zenodo.25692430
+alphaXiv: https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-simulation-benchmarks
 License: MIT
 
 Tiers

@@ -14,6 +14,15 @@ publisher:
 repository-code: "https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses"
 doi: "10.5281/zenodo.25692430"
 url: "https://doi.org/10.5281/zenodo.25692430"
+identifiers:
+  - type: doi
+    value: "10.5281/zenodo.25692430"
+  - type: url
+    value: "https://www.alphaxiv.org/abs/2612.chebyshev-prime-powers-simulation-benchmarks"
+    description: "alphaXiv"
+  - type: url
+    value: "https://github.com/teknoquants/Testing-A-Chebyshev-Sum-over-Odd-Prime-Powerses"
+    description: "GitHub repository"
 keywords:
   - lattice gauge theory
   - Monte Carlo validation
